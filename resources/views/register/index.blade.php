@@ -4,10 +4,90 @@
 
 @push('styles')
     <link href="{{ asset('assets/libs/sweetalert2/sweetalert2.min.css') }}" rel="stylesheet">
+    <style>
+        .register-page .thumb-img {
+            width: auto;
+            max-width: 100%;
+            height: auto;
+        }
+        .register-page .agm-question p,
+        .register-page .card-title,
+        .register-page .footer {
+            overflow-wrap: break-word;
+        }
+        @media (max-width: 767.98px) {
+            .register-page .container-fluid {
+                padding-left: 8px;
+                padding-right: 8px;
+            }
+            .register-page .card-body {
+                padding: 1rem 0.75rem;
+            }
+            .register-page .card-header {
+                padding: 0.85rem 0.75rem;
+            }
+            .register-page .card-header .card-title,
+            .register-page .agm-question .card-title {
+                font-size: 1.05rem;
+                line-height: 1.7;
+                white-space: normal;
+            }
+            .register-page .navbar-header {
+                width: 100%;
+                justify-content: center;
+            }
+            .register-page .navbar-brand .light-logo {
+                max-width: min(240px, 72vw);
+            }
+            .register-page .form-control {
+                min-height: 44px;
+                font-size: 16px;
+            }
+            .register-page input[type="file"].form-control {
+                height: auto;
+                padding: 0.45rem 0.5rem;
+            }
+            .register-page .nrc-row {
+                margin-left: -4px;
+                margin-right: -4px;
+            }
+            .register-page .nrc-row > [class*="col-"] {
+                padding-left: 4px;
+                padding-right: 4px;
+            }
+            .register-page .answer-choices {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+            .register-page .answer-choices label {
+                display: flex;
+                align-items: center;
+                width: 100%;
+                height: auto;
+                min-height: 44px;
+                margin: 0;
+                padding: 8px 12px 8px 40px;
+                border: 1px solid #d5dee8;
+                border-radius: 8px;
+                line-height: 1.4;
+            }
+            .register-page #btn-next,
+            .register-page #btn-save {
+                width: 100%;
+                min-height: 48px;
+            }
+            .register-page .footer {
+                text-align: center;
+                padding: 1rem 0.75rem 1.5rem;
+                line-height: 1.6;
+            }
+        }
+    </style>
 @endpush
 
 @section('body')
-<div id="main-wrapper" data-layout="horizontal">
+<div id="main-wrapper" class="register-page" data-layout="horizontal">
     <header class="topbar">
         <nav class="navbar top-navbar">
             <div class="navbar-header">
@@ -26,18 +106,18 @@
                         <div id="main-body" class="card-body">
                             <section id="first-page">
                                 <h5 class="card-subtitle">နိုင်ငံသားစီစစ်ရေး မှတ်ပုံတင်နံပါတ် ထည့်ပါ</h5>
-                                <div class="row mt-1 mb-4 pb-2 border-bottom">
-                                    <div class="col-6 col-md-2">
+                                <div class="row nrc-row mt-1 mb-4 pb-2 border-bottom">
+                                    <div class="col-4 col-md-2 mb-2 mb-md-0">
                                         <select id="nrc-prefix-number" class="form-control" autocomplete="off">
                                             @foreach (range(1, 14) as $state)
                                                 <option value="{{ $state }}">{{ $state }}</option>
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="col-6 col-md-3" id="nrc-township-wrap">
+                                    <div class="col-8 col-md-4 mb-2 mb-md-0" id="nrc-township-wrap">
                                         <select id="nrc-middle-letter" class="form-control"></select>
                                     </div>
-                                    <div class="col-6 col-md-2" id="nrc-citizen-wrap">
+                                    <div class="col-4 col-md-2" id="nrc-citizen-wrap">
                                         <select id="nrc-citizen-letter" class="form-control" autocomplete="off">
                                             <option value="-">-</option>
                                             <option value="(N)">(N)</option>
@@ -48,8 +128,8 @@
                                             <option value="(F)">(F)</option>
                                         </select>
                                     </div>
-                                    <div class="col-12 col-md-3">
-                                        <input type="text" id="nrc-last-number" class="form-control" placeholder="Number" autocomplete="off">
+                                    <div class="col-8 col-md-4">
+                                        <input type="text" id="nrc-last-number" class="form-control" placeholder="Number" autocomplete="off" inputmode="numeric">
                                     </div>
                                 </div>
                             </section>
@@ -58,45 +138,45 @@
                                 <h4 class="card-title mb-4 text-dark"><i class="ti-user"></i>&nbsp;&nbsp;တစ်ဦးချင်း - အစုရှယ်ယာရှင်</h4>
                                 <input type="hidden" id="shareholder-id">
                                 <div class="form-group mt-4 row">
-                                    <label class="col-md-2 col-form-label" for="person-name">အမည်</label>
-                                    <div class="col-md-10">
+                                    <label class="col-12 col-md-2 col-form-label" for="person-name">အမည်</label>
+                                    <div class="col-12 col-md-10">
                                         <input class="form-control" type="text" id="person-name" disabled>
                                     </div>
                                 </div>
                                 <div class="form-group mt-4 row">
-                                    <label class="col-md-2 col-form-label" for="person-nrc-number">မှတ်ပုံတင်</label>
-                                    <div class="col-md-10">
+                                    <label class="col-12 col-md-2 col-form-label" for="person-nrc-number">မှတ်ပုံတင်</label>
+                                    <div class="col-12 col-md-10">
                                         <input class="form-control" type="text" id="person-nrc-number" disabled>
                                     </div>
                                 </div>
                                 <div class="form-group mt-4 row">
-                                    <label class="col-md-2 col-form-label" for="person-phone-number">ဖုန်းနံပါတ် <span class="text-dark">*</span></label>
-                                    <div class="col-md-10">
+                                    <label class="col-12 col-md-2 col-form-label" for="person-phone-number">ဖုန်းနံပါတ် <span class="text-dark">*</span></label>
+                                    <div class="col-12 col-md-10">
                                         <input class="form-control" type="text" id="person-phone-number" autocomplete="off" inputmode="numeric">
                                     </div>
                                 </div>
                                 <div class="form-group mt-4 row">
-                                    <label class="col-md-2 col-form-label" for="person-email">အီးမေးလ်</label>
-                                    <div class="col-md-10">
+                                    <label class="col-12 col-md-2 col-form-label" for="person-email">အီးမေးလ်</label>
+                                    <div class="col-12 col-md-10">
                                         <input class="form-control" type="text" id="person-email" autocomplete="off">
                                     </div>
                                 </div>
                                 <div class="form-group mt-4 row">
-                                    <label class="col-md-2 col-form-label" for="person-address">နေရပ်လိပ်စာ <span class="text-dark">*</span></label>
-                                    <div class="col-md-10">
+                                    <label class="col-12 col-md-2 col-form-label" for="person-address">နေရပ်လိပ်စာ <span class="text-dark">*</span></label>
+                                    <div class="col-12 col-md-10">
                                         <input class="form-control" type="text" id="person-address" autocomplete="off">
                                     </div>
                                 </div>
                                 <div class="form-group mt-4 row">
-                                    <label class="col-md-2 col-form-label" for="nrc-photo-front">မှတ်ပုံတင် ဓါတ်ပုံ အရှေ့ဘက် (*.jpg file) <span class="text-danger">*</span></label>
-                                    <div class="col-md-10">
+                                    <label class="col-12 col-md-2 col-form-label" for="nrc-photo-front">မှတ်ပုံတင် ဓါတ်ပုံ အရှေ့ဘက် (*.jpg file) <span class="text-danger">*</span></label>
+                                    <div class="col-12 col-md-10">
                                         <input type="file" class="form-control" id="nrc-photo-front" accept=".jpg,.jpeg,image/jpeg">
                                         <img id="img-nrc-photo-front" class="thumb-img mt-2" alt="">
                                     </div>
                                 </div>
                                 <div class="form-group mt-4 row border-bottom">
-                                    <label class="col-md-2 col-form-label" for="nrc-photo-back">မှတ်ပုံတင် ဓါတ်ပုံ ကျောဘက် (*.jpg file) <span class="text-danger">*</span></label>
-                                    <div class="col-md-10">
+                                    <label class="col-12 col-md-2 col-form-label" for="nrc-photo-back">မှတ်ပုံတင် ဓါတ်ပုံ ကျောဘက် (*.jpg file) <span class="text-danger">*</span></label>
+                                    <div class="col-12 col-md-10">
                                         <input type="file" class="form-control" id="nrc-photo-back" accept=".jpg,.jpeg,image/jpeg">
                                         <img id="img-nrc-photo-back" class="thumb-img mt-2" alt="">
                                     </div>
@@ -110,10 +190,9 @@
                                             @php($questionNumber++)
                                             <div class="col-12 agm-question" data-question="{{ $question->id }}">
                                                 <p class="text-dark font-weight-bold">{{ \App\Models\Question::serial($questionNumber) }} {{ $question->textWithoutSerial() }}</p>
-                                                <div class="mb-3">
+                                                <div class="answer-choices mb-3">
                                                     <input name="answers[{{ $question->id }}]" type="radio" class="with-gap material-inputs" id="answer{{ $question->id }}-yes" value="အတည်ပြုပါသည်">
                                                     <label for="answer{{ $question->id }}-yes">အတည်ပြုပါသည်</label>
-                                                    &nbsp;
                                                     <input name="answers[{{ $question->id }}]" type="radio" class="with-gap material-inputs" id="answer{{ $question->id }}-no" value="အတည်မပြုပါ">
                                                     <label for="answer{{ $question->id }}-no">အတည်မပြုပါ</label>
                                                 </div>
