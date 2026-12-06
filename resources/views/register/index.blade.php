@@ -15,6 +15,15 @@
         .register-page .footer {
             overflow-wrap: break-word;
         }
+        .register-page .agm-question {
+            padding-bottom: 0.85rem;
+            margin-bottom: 1.15rem;
+            border-bottom: 1px solid #d5dee8;
+        }
+        .register-page .form-group .agm-question:last-child {
+            margin-bottom: 0.25rem;
+            padding-bottom: 0.35rem;
+        }
         @media (max-width: 767.98px) {
             .register-page .container-fluid {
                 padding-left: 8px;
