@@ -12,11 +12,7 @@
     <header class="topbar">
         <nav class="navbar top-navbar">
             <div class="navbar-header">
-                <a class="navbar-brand" href="{{ route('admin.dashboard') }}">
-                    <span class="logo-text">
-                        <img src="{{ asset('assets/images/logo-text.png') }}" alt="YBPC" class="light-logo">
-                    </span>
-                </a>
+                @include('partials.brand-logo', ['href' => route('admin.dashboard')])
             </div>
         </nav>
     </header>
@@ -30,6 +26,7 @@
                             <div class="card-actions ml-auto">
                                 <button id="btn-import" class="btn btn-outline-success mr-2" data-toggle="modal" data-target="#modal-shareholder-import" type="button">Batch Import</button>
                                 <a id="btn-questions" class="btn btn-outline-primary mr-2" href="{{ route('admin.questions.index') }}">မေးခွန်းများ</a>
+                                <a id="btn-branding" class="btn btn-outline-secondary mr-2" href="{{ route('admin.branding.edit') }}">ခေါင်းစဉ် / လိုဂို</a>
                                 <span class="mr-2 text-muted">{{ auth()->user()->fullname }}</span>
                                 <button id="btn-profile" class="btn btn-outline-info" data-toggle="modal" data-target="#modal-password-change" type="button"><i class="ti-user"></i></button>
                                 <form action="{{ route('logout') }}" method="POST" class="d-inline">
@@ -79,7 +76,7 @@
                 </div>
             </div>
         </div>
-        <footer class="footer">© 2024 Developed by <a href="https://aungkyawminn.me" target="_blank">Logika</a></footer>
+        <footer class="footer">© 2026 Developed by <a href="https://winthinassociates.com" target="_blank">Win Thin & Associates</a></footer>
     </div>
 </div>
 

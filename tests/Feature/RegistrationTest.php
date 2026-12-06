@@ -21,6 +21,8 @@ class RegistrationTest extends TestCase
             ->assertOk()
             ->assertSee('(N)')
             ->assertSee('အထူးအထွေထွေအစည်းအဝေးတွင် အတည်ပြုချက် ရယူရန်အချက်')
+            ->assertSee('(၁) ကုမ္ပဏီသို့ အစုရှယ်ယာ')
+            ->assertSee('(၂) ၂၀၂၃-၂၀၂၄ ဘဏ္ဍာနှစ်အတွက် ကုမ္ပဏီ၏ ဒါရိုက်တာအဖွဲ့အစီရင်ခံစာ')
             ->assertDontSee('old-nrc')
             ->assertDontSee('value="company"', false);
     }

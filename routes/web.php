@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BrandingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PasswordController;
@@ -7,6 +8,7 @@ use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\RegistrationController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/branding/logo', [BrandingController::class, 'logo'])->name('branding.logo');
 Route::get('/', [RegistrationController::class, 'create'])->name('register.create');
 Route::post('/register/lookup', [RegistrationController::class, 'lookup'])
     ->middleware('throttle:30,1')
@@ -24,6 +26,8 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
     Route::get('/', [DashboardController::class, 'index'])->name('admin.dashboard');
     Route::get('/questions', [QuestionController::class, 'index'])->name('admin.questions.index');
+    Route::get('/branding', [BrandingController::class, 'edit'])->name('admin.branding.edit');
+    Route::post('/branding', [BrandingController::class, 'update'])->name('admin.branding.update');
     Route::post('/sections', [QuestionController::class, 'storeSection'])->name('admin.sections.store');
     Route::put('/sections/{section}', [QuestionController::class, 'updateSection'])->name('admin.sections.update');
     Route::delete('/sections/{section}', [QuestionController::class, 'destroySection'])->name('admin.sections.destroy');

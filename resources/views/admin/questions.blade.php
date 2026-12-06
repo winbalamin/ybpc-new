@@ -7,11 +7,7 @@
     <header class="topbar">
         <nav class="navbar top-navbar">
             <div class="navbar-header">
-                <a class="navbar-brand" href="{{ route('admin.dashboard') }}">
-                    <span class="logo-text">
-                        <img src="{{ asset('assets/images/logo-text.png') }}" alt="YBPC" class="light-logo">
-                    </span>
-                </a>
+                @include('partials.brand-logo', ['href' => route('admin.dashboard')])
             </div>
         </nav>
     </header>
@@ -131,7 +127,7 @@
                 </div>
             </div>
         </div>
-        <footer class="footer">© 2024 Developed by <a href="https://aungkyawminn.me" target="_blank">Logika</a></footer>
+        <footer class="footer">© 2026 Developed by <a href="https://winthinassociates.com" target="_blank">Win Thin & Associates</a></footer>
     </div>
 </div>
 @endsection

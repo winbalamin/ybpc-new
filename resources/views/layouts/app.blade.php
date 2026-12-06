@@ -35,6 +35,11 @@
         table.dataTable tbody tr.selected {
             background-color: #d9ecff !important;
         }
+        .navbar-brand .light-logo {
+            max-height: 48px;
+            width: auto;
+            object-fit: contain;
+        }
     </style>
 </head>
 <body>

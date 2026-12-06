@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Share Holder AGM Registration')
+@section('title', $branding->main_title)
 
 @push('styles')
     <link href="{{ asset('assets/libs/sweetalert2/sweetalert2.min.css') }}" rel="stylesheet">
@@ -11,11 +11,7 @@
     <header class="topbar">
         <nav class="navbar top-navbar">
             <div class="navbar-header">
-                <a class="navbar-brand" href="{{ route('register.create') }}">
-                    <span class="logo-text">
-                        <img src="{{ asset('assets/images/logo-text.png') }}" alt="YBPC" class="light-logo">
-                    </span>
-                </a>
+                @include('partials.brand-logo', ['href' => route('register.create')])
             </div>
         </nav>
     </header>
@@ -25,7 +21,7 @@
                 <div class="col-12">
                     <div class="card border-info">
                         <div class="card-header bg-info">
-                            <h4 class="card-title font-weight-bold text-white">YBPC ၏ အထူးအထွေထွေအစည်းအဝေး နှင့် နဝမအကြိမ်မြောက် နှစ်ပတ်လည်အထွေထွေအစည်းအဝေး</h4>
+                            <h4 class="card-title font-weight-bold text-white">{{ $branding->main_title }}</h4>
                         </div>
                         <div id="main-body" class="card-body">
                             <section id="first-page">
@@ -106,12 +102,14 @@
                                     </div>
                                 </div>
 
+                                @php($questionNumber = 0)
                                 @foreach ($sections as $section)
                                     <div class="form-group mt-4 row border-bottom">
                                         <h4 class="col-12 card-title mb-4 text-dark">{{ $section->title }}</h4>
                                         @foreach ($section->questions as $question)
+                                            @php($questionNumber++)
                                             <div class="col-12 agm-question" data-question="{{ $question->id }}">
-                                                <p class="text-dark font-weight-bold">{{ $question->body }}</p>
+                                                <p class="text-dark font-weight-bold">{{ \App\Models\Question::serial($questionNumber) }} {{ $question->textWithoutSerial() }}</p>
                                                 <div class="mb-3">
                                                     <input name="answers[{{ $question->id }}]" type="radio" class="with-gap material-inputs" id="answer{{ $question->id }}-yes" value="အတည်ပြုပါသည်">
                                                     <label for="answer{{ $question->id }}-yes">အတည်ပြုပါသည်</label>
@@ -138,9 +136,7 @@
                 </div>
             </div>
         </div>
-        <footer class="footer">
-            © 2024 Developed by <a href="https://aungkyawminn.me" target="_blank"><img src="{{ asset('assets/images/logo-text1.png') }}" alt="" class="light-logo" style="height:32px;"></a>
-        </footer>
+        <footer class="footer">© 2026 Developed by <a href="https://winthinassociates.com" target="_blank">Win Thin & Associates</a></footer>
     </div>
 </div>
 @endsection

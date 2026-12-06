@@ -62,4 +62,29 @@ class Question extends Model
     {
         return ((int) static::query()->where('question_section_id', $sectionId)->max('position')) + 1;
     }
+
+    public static function serial(int $number): string
+    {
+        $digits = strtr((string) $number, [
+            '0' => '၀',
+            '1' => '၁',
+            '2' => '၂',
+            '3' => '၃',
+            '4' => '၄',
+            '5' => '၅',
+            '6' => '၆',
+            '7' => '၇',
+            '8' => '၈',
+            '9' => '၉',
+        ]);
+
+        return '('.$digits.')';
+    }
+
+    public function textWithoutSerial(): string
+    {
+        $body = preg_replace('/^\s*[\(（]\s*[0-9၀-၉]+\s*[\)）]\s*/u', '', (string) $this->body) ?? (string) $this->body;
+
+        return ltrim($body);
+    }
 }
