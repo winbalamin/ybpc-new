@@ -15,6 +15,21 @@
         .register-page .footer {
             overflow-wrap: break-word;
         }
+        .register-page .agm-documents {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .register-page .agm-document {
+            display: flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 10px 14px;
+            border: 1px solid #d5dee8;
+            border-radius: 8px;
+            background: #f7fafc;
+            line-height: 1.5;
+        }
         .register-page .agm-question {
             padding-bottom: 0.85rem;
             margin-bottom: 1.15rem;
@@ -113,6 +128,11 @@
                             <h4 class="card-title font-weight-bold text-white">{{ $branding->main_title }}</h4>
                         </div>
                         <div id="main-body" class="card-body">
+                            <div class="agm-documents mb-4 pb-3 border-bottom">
+                                <a class="agm-document" href="{{ asset('documents/invitation-letter.pdf') }}" target="_blank" rel="noopener">ဖိတ်ကြားလွှာနှင့် အွန်လိုင်းစာရင်းသွင်းနည်း</a>
+                                <a class="agm-document" href="{{ asset('documents/annual-report.pdf') }}" target="_blank" rel="noopener">နှစ်ပတ်လည်အစီရင်ခံစာ</a>
+                                <a class="agm-document" href="{{ asset('documents/invitation-card.pdf') }}" target="_blank" rel="noopener">AGM ဖိတ်စာကဒ်</a>
+                            </div>
                             <section id="first-page">
                                 <h5 class="card-subtitle">နိုင်ငံသားစီစစ်ရေး မှတ်ပုံတင်နံပါတ် ထည့်ပါ</h5>
                                 <div class="row nrc-row mt-1 mb-4 pb-2 border-bottom">
