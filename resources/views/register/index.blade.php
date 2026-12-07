@@ -30,6 +30,11 @@
             background: #f7fafc;
             line-height: 1.5;
         }
+        .register-page .agm-help {
+            margin: 0;
+            line-height: 1.7;
+            overflow-wrap: break-word;
+        }
         .register-page .agm-question {
             padding-bottom: 0.85rem;
             margin-bottom: 1.15rem;
@@ -132,6 +137,7 @@
                                 <a class="agm-document" href="{{ asset('documents/invitation-letter.pdf') }}" target="_blank" rel="noopener">ဖိတ်ကြားလွှာနှင့် အွန်လိုင်းစာရင်းသွင်းနည်း</a>
                                 <a class="agm-document" href="{{ asset('documents/annual-report.pdf') }}" target="_blank" rel="noopener">နှစ်ပတ်လည်အစီရင်ခံစာ</a>
                                 <a class="agm-document" href="{{ asset('documents/invitation-card.pdf') }}" target="_blank" rel="noopener">AGM ဖိတ်စာကဒ်</a>
+                                <p class="agm-help text-muted">အခက်အခဲ တစ်စုံတစ်ရာ ရှိပါက <a href="viber://chat?number=%2B959421057750">09421057750</a> ၏ ဖုန်းသို့ Viber ကို ဆက်သွယ်ပေးပါ။</p>
                             </div>
                             <section id="first-page">
                                 <h5 class="card-subtitle">နိုင်ငံသားစီစစ်ရေး မှတ်ပုံတင်နံပါတ် ထည့်ပါ</h5>
